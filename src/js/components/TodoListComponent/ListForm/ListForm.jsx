@@ -5,7 +5,9 @@ import { toast } from 'react-toastify';
 export const ListForm = ({ agregarTarea }) => {
     const [valor, setValor] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleKeyDownAgregarTarea = (e) => {
+        if (e.key !== 'Enter') return;
+
         e.preventDefault();
 
         if (valor.trim() === '') {
@@ -15,14 +17,27 @@ export const ListForm = ({ agregarTarea }) => {
                 autoClose: 2000,
                 closeOnClick: false,
             });
-        } else agregarTarea(valor);
 
+            return;
+        }
+        agregarTarea(valor);
+        toast.success(
+            <span>
+                Tarea <strong>{valor}</strong> creada correctamente
+            </span>,
+            {
+                position: 'top-center',
+                autoClose: 2000,
+                closeOnClick: false,
+            },
+        );
         setValor('');
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form>
             <input
+                onKeyDown={handleKeyDownAgregarTarea}
                 type="text"
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
